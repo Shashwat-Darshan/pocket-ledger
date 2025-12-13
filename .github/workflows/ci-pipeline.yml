@@ -1,0 +1,35 @@
+name: Pocket Ledger CI 🛡️
+
+# TRIGGER: When should this run?
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+# JOBS: What should the robot do?
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest  # 1. Rent a Linux machine
+
+    # 2. Give the robot the password (from GitHub Secrets)
+    env:
+      MONGO_URI: ${{ secrets.MONGO_URI }}
+
+    steps:
+    # 3. Download your code
+    - uses: actions/checkout@v3
+
+    # 4. Install Node.js
+    - name: Use Node.js 18
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
+
+    # 5. Install libraries (Express, Mongoose, etc.)
+    - name: Install Dependencies
+      run: npm install
+
+    # 6. Run the Test Suite
+    - name: Run Tests
+      run: npm test
