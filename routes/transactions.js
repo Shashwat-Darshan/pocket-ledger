@@ -103,4 +103,16 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+// 5. DELETE: Remove a transaction by ID
+// (I suspect this block was missing!)
+router.delete('/:id', async (req, res) => {
+  try {
+    const transaction = await Transaction.findByIdAndDelete(req.params.id);
+    if (!transaction) return res.status(404).json({ error: 'No transaction found' });
+    res.status(200).json({ success: true, data: {} });
+  } catch (error) {
+    res.status(500).json({ error: 'Server Error' });
+  }
+});
+
 module.exports = router;
