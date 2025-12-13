@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"  # Watch my Node.js packages
+    directory: "/"            # Look in the root folder
+    schedule:
+      interval: "weekly"      # Check for updates once a week
